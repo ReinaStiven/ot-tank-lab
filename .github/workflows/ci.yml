@@ -3,7 +3,7 @@ name: Lab checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, render-public]
 
 permissions:
   contents: read
