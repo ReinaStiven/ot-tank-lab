@@ -89,6 +89,12 @@ async function update() {
     document.querySelector("#last-actor").textContent = state.last_actor;
     renderTank(state.level);
 
+    if (state.public_read_only) {
+      document.querySelector(".mission-panel h2").textContent = "Demostración pública de solo lectura";
+      document.querySelector(".mission-panel p").textContent = "El operador y el bot simulan el conflicto dentro del servidor. Las escrituras HTTP externas están bloqueadas; el reto vulnerable se ejecuta en local.";
+      document.querySelector(".mission-status").lastChild.textContent = " SIMULACIÓN INTERNA";
+    }
+
     const strip = document.querySelector("#status-strip");
     strip.classList.toggle("compromised", state.compromised);
     document.querySelector("#status-icon").textContent = state.compromised ? "!" : "OK";

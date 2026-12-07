@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ot-tank-lab-demo
+    runtime: python
+    plan: free
+    branch: render-public
+    buildCommand: pip install .
+    startCommand: python -m app
+    healthCheckPath: /api/health
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PUBLIC_READ_ONLY
+        value: "true"
+      - key: PUBLIC_DEMO
+        value: "true"

@@ -28,3 +28,18 @@ def test_setpoint_rejects_values_outside_the_process_range(client):
     response = client.post("/api/setpoint", json={"value": 500, "actor": "prueba"})
 
     assert response.status_code == 422
+
+
+def test_public_demo_is_read_only_and_starts_compromised():
+    with TestClient(create_app(public_read_only=True, public_demo=True)) as public_client:
+        state = public_client.get("/api/state").json()
+        setpoint_response = public_client.post(
+            "/api/setpoint",
+            json={"value": 10, "actor": "visitante"},
+        )
+        intent_response = public_client.post("/api/operator-intent", json={"value": 10})
+
+    assert state["public_read_only"] is True
+    assert state["compromised"] is True
+    assert setpoint_response.status_code == 403
+    assert intent_response.status_code == 403

@@ -63,6 +63,12 @@ Detén cada proceso con `Ctrl+C`. Los tres clientes solo usan el loopback local;
 
 Mantén cada misión acotada: objetivo de aprendizaje, evidencia observable, arreglo, prueba que lo verifica y una breve explicación de lo aprendido. Se pueden añadir ejercicios de análisis de logs, revisión de cambios y respuesta a incidentes, además de programación.
 
+## Demo pública en Render
+
+La rama `render-public` está destinada a la demo pública. Render recibe `HOST=0.0.0.0` y configura `PORT`; la aplicación escucha en ese puerto. `PUBLIC_READ_ONLY=true` bloquea con HTTP 403 las escrituras a `/api/setpoint` y `/api/operator-intent`. `PUBLIC_DEMO=true` ejecuta la simulación del operador y el bot dentro del proceso, por lo que la página puede mostrar el estado comprometido sin exponer el endpoint vulnerable. El laboratorio local conserva la misión de escritura sin autenticación.
+
+El archivo `render.yaml` configura un Web Service gratuito desde `render-public`, con despliegue automático al recibir cambios en esa rama. El nivel gratuito puede suspender el servicio tras inactividad y la simulación se reinicia al volver a arrancar.
+
 ## GitHub y aislamiento
 
 Actions ejecuta pruebas; no despliega pull requests ni usa un runner persistente. En GitHub, protege `main` con pull request obligatorio y el check `Lab checks / tests`; esa regla se configura en la página del repositorio. Activa secret scanning y push protection si están disponibles.
