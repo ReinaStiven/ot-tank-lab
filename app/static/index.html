@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101918">
+    <title>OT Tank Lab | Sala de control</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="OT Tank Lab, inicio">
+        <span class="brand-mark" aria-hidden="true">OT</span>
+        <span><strong>FIELD / 01</strong><small>OT TANK LAB</small></span>
+      </a>
+      <div class="top-meta"><span class="live-dot"></span> LABORATORIO LOCAL <span class="meta-divider"></span> HTTP / SIMULADO</div>
+      <div class="mission-tag">MISIÓN 01 <span>CONTROL DE SETPOINT</span></div>
+    </header>
+
+    <main class="workspace">
+      <section class="status-strip" id="status-strip" aria-live="polite">
+        <div class="status-icon" id="status-icon" aria-hidden="true">!</div>
+        <div class="status-copy"><strong id="status-title">Conectando con el PLC virtual</strong><span id="status-detail">Esperando telemetría del simulador</span></div>
+        <div class="status-readout"><span>ÚLTIMO ESCRITOR</span><strong id="last-actor">--</strong></div>
+      </section>
+
+      <div class="section-heading"><div><span class="eyebrow">PROCESO / AGUA</span><h1>Tanque de regulación</h1></div><span class="unit-label">UNIDAD T-01 <i></i> OPERACIÓN CONTINUA</span></div>
+
+      <section class="process-grid" aria-label="Estado del proceso">
+        <article class="tank-panel">
+          <div class="panel-head"><div><span class="eyebrow">NIVEL DE PROCESO</span><h2>TK-001</h2></div><span class="sensor-state"><i></i> SENSOR EN LÍNEA</span></div>
+          <div class="tank-stage">
+            <div class="scale" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+            <div class="tank-wrap">
+              <svg class="tank" viewBox="0 0 220 340" role="img" aria-label="Indicador visual del nivel del tanque">
+                <defs><clipPath id="tank-clip"><path d="M43 32 Q43 20 55 20 H165 Q177 20 177 32 V299 Q177 316 160 316 H60 Q43 316 43 299 Z"/></clipPath></defs>
+                <path class="tank-shell" d="M43 32 Q43 20 55 20 H165 Q177 20 177 32 V299 Q177 316 160 316 H60 Q43 316 43 299 Z"/>
+                <g clip-path="url(#tank-clip)"><rect class="water" id="water" x="43" y="166" width="134" height="150"/><path class="waterline" id="waterline" d="M43 166 Q76 160 110 166 T177 166"/><path class="threshold" d="M43 72 H177"/></g>
+                <path class="tank-rim" d="M43 32 Q43 20 55 20 H165 Q177 20 177 32"/>
+                <path class="tank-foot" d="M66 316 V328 M154 316 V328 M53 328 H167"/>
+                <path class="pipe" d="M110 20 V5 H194 V58"/><path class="pipe" d="M177 275 H202 V294"/>
+                <path class="valve" d="M186 49 L202 65 M202 49 L186 65"/>
+              </svg>
+              <div class="level-marker" id="level-marker"><strong id="level-value">--.-</strong><span>%</span></div>
+            </div>
+            <div class="scale-label">NIVEL<br>ACTUAL</div>
+          </div>
+          <div class="tank-footer"><span><i class="legend-dot actual"></i> Nivel actual</span><span><i class="legend-dot reference"></i> Referencia operador</span></div>
+        </article>
+
+        <article class="telemetry-panel">
+          <div class="panel-head"><div><span class="eyebrow">TELEMETRÍA EN VIVO</span><h2>Control de nivel</h2></div><span class="refresh-label"><i></i> 1 s</span></div>
+          <div class="chart-wrap"><div class="chart-y-labels" aria-hidden="true"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div><canvas id="trend" aria-label="Gráfica de nivel, setpoint y objetivo del operador"></canvas></div>
+          <div class="chart-legend"><span><i class="legend-line level-line"></i>Nivel</span><span><i class="legend-line setpoint-line"></i>Setpoint PLC</span><span><i class="legend-line target-line"></i>Objetivo operador</span></div>
+          <div class="telemetry-values"><div><span>SETPOINT PLC</span><strong><b id="setpoint-value">--</b><small>%</small></strong></div><div><span>OBJETIVO OPERADOR</span><strong><b id="target-value">--</b><small>%</small></strong></div><div><span>DESVIACIÓN</span><strong><b id="deviation-value">--</b><small>%</small></strong></div></div>
+        </article>
+      </section>
+
+      <section class="lower-grid">
+        <article class="event-panel"><div class="panel-head"><div><span class="eyebrow">AUDITORÍA</span><h2>Últimas escrituras</h2></div><span class="event-count" id="event-count">0 EVENTOS</span></div><div class="event-list" id="event-list"><div class="empty-state">Aún no hay escrituras registradas.</div></div></article>
+        <aside class="mission-panel"><div class="mission-index">01</div><div><span class="eyebrow">ESCENARIO ACTIVO</span><h2>Setpoint sin control de acceso</h2><p>El endpoint de escritura acepta cambios sin verificar quién los envía. Observa cómo el objetivo legítimo y el valor del PLC dejan de coincidir.</p><span class="mission-status"><i></i> ESPERANDO CLIENTES</span></div></aside>
+      </section>
+      <footer><span>ENTORNO EDUCATIVO AISLADO</span><span>NO CONECTAR A SISTEMAS INDUSTRIALES REALES</span><span id="connection-state">API: conectando</span></footer>
+    </main>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
